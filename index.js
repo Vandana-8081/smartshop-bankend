@@ -19,7 +19,10 @@ app.use(cookieParser());
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: [
+      "http://localhost:5173",
+      "https://aapka-frontend-url.vercel.app",
+    ],
     credentials: true,
   })
 );
