@@ -21,7 +21,7 @@ app.use(
   cors({
     origin: [
       "http://localhost:5173",
-      "https://smartshop-frontend-three.vercel.app/",
+      "https://smartshop-frontend-three.vercel.app",
     ],
     credentials: true,
   })
