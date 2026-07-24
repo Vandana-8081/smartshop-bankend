@@ -1,6 +1,6 @@
 import userModel from "../models/user.model.js";
 import ProductModel from "../models/product.model.js";
-import orderModel from "../models/order.model.js"
+import orderModel from "../models/order.model.js";
 import express from "express";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
@@ -28,7 +28,7 @@ router.post("/register", async (req, res) => {
     });
   }
 
-const hash = await bcrypt.hash(password, 10);
+  const hash = await bcrypt.hash(password, 10);
 
   const newUser = await userModel.create({
     username,
@@ -87,7 +87,8 @@ router.post("/login", async (req, res) => {
 
   res.cookie("token", token, {
     httpOnly: true,
-    sameSite: "lax",
+    secure: true,
+    sameSite: "none",
   });
   return res.status(200).json({
     message: "user find  successfully",
@@ -112,8 +113,6 @@ router.post("/logout", (req, res) => {
   });
 });
 
-
-
 router.get("/products", async (req, res) => {
   try {
     const products = await ProductModel.find();
@@ -129,8 +128,5 @@ router.get("/products", async (req, res) => {
     });
   }
 });
-
-
-
 
 export default router;
